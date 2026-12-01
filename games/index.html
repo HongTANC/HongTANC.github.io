@@ -415,6 +415,7 @@
     }
 
     function animate(time) {
+      if (!canvas.isConnected) return;
       /* Fill with the theme's original background to avoid white gaps */
       ctx.fillStyle = themeBg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -439,6 +440,7 @@
     }
 
     function onResize() {
+      if (!canvas.isConnected) return;
       var prev = isMobile;
       isMobile = window.innerWidth < 768;
       var oldWidth = canvas.width;
