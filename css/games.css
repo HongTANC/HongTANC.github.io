@@ -1,0 +1,148 @@
+.blog-games {
+  --game-border: rgba(184, 107, 131, 0.3);
+  --game-tint: rgba(184, 107, 131, 0.11);
+  --game-highlight: rgba(184, 107, 131, 0.27);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 1.5rem);
+  color: var(--text-color);
+}
+
+.blog-game {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--game-border);
+  border-radius: var(--htc-card-radius);
+  background: linear-gradient(145deg, var(--game-tint), transparent 62%);
+}
+
+.blog-game h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.blog-game p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.blog-game__stats {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-game__cells,
+.blog-game__orbits {
+  display: grid;
+  align-content: center;
+  gap: 0.45rem;
+  min-height: 12rem;
+  margin: 0 auto 1rem;
+}
+
+.blog-game__cells {
+  width: min(100%, 12rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.blog-game__orbits {
+  width: min(100%, 18rem);
+}
+
+.blog-game button {
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.blog-game button:focus-visible {
+  outline: 2px solid var(--htc-accent);
+  outline-offset: 2px;
+}
+
+.blog-game button:disabled {
+  cursor: default;
+}
+
+.blog-game__cell,
+.blog-game__orbit {
+  border: 1px solid var(--game-border);
+  border-radius: 12px;
+  background: var(--board-bg-color);
+}
+
+.blog-game .blog-game__cell {
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: 0.8rem;
+  color: var(--sec-text-color);
+}
+
+.blog-game .blog-game__cell.is-lit {
+  border-color: var(--htc-accent);
+  color: var(--text-color);
+  background: var(--game-highlight);
+  font-size: 1.5rem;
+}
+
+.blog-game__orbit {
+  display: grid;
+  grid-template-columns: 1.1rem repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem;
+  text-align: center;
+}
+
+.blog-game__station {
+  display: grid;
+  place-items: center;
+  min-height: 2rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--game-tint);
+  line-height: 1;
+}
+
+.blog-game__station--goal {
+  border: 1px dashed var(--htc-accent);
+}
+
+.blog-game__station.is-lit {
+  background: var(--game-highlight);
+}
+
+.blog-game__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.blog-game__action {
+  min-height: 2.6rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--htc-accent);
+  border-radius: 10px;
+  background: var(--game-tint);
+}
+
+.blog-game__action:hover,
+.blog-game__orbit:not(:disabled):hover {
+  background: var(--game-highlight);
+}
+
+@media (max-width: 767px) {
+  .blog-games {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

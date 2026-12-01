@@ -1,6 +1,7 @@
 const ap = new APlayer({
     container: document.getElementById('aplayer'),
     fixed: true,
+    theme: 'var(--htc-accent)',
 	autoplay: false, //自动播放 
     audio: [
     {

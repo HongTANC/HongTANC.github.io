@@ -187,10 +187,116 @@
   opacity: 0.65;
 }
 
-/* APlayer should float above the glass board without dominating the page. */
-.aplayer.aplayer-fixed {
-  border-radius: 0 16px 0 0;
-  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
+/* Site-wide fixed APlayer */
+#aplayer.aplayer-fixed {
+  --htc-player-left: max(12px, env(safe-area-inset-left));
+  --htc-player-right: max(12px, env(safe-area-inset-right));
+  --htc-player-bottom: max(12px, env(safe-area-inset-bottom));
+  --htc-player-border: rgba(184, 107, 131, 0.3);
+  --htc-player-tint: rgba(184, 107, 131, 0.14);
+  --htc-player-inner-radius: calc(var(--htc-card-radius) - 1px);
+  inset: auto var(--htc-player-right) var(--htc-player-bottom) var(--htc-player-left);
+  background: transparent;
+  color: var(--text-color);
+  font-family: inherit;
+  pointer-events: none;
+}
+
+#aplayer.aplayer-fixed .aplayer-body,
+#aplayer.aplayer-fixed .aplayer-list {
+  border: 1px solid var(--htc-player-border);
+  border-radius: var(--htc-card-radius);
+  background: var(--board-bg-color);
+  box-shadow: 0 8px 26px rgba(32, 19, 28, 0.22);
+  pointer-events: auto;
+}
+
+#aplayer.aplayer-fixed .aplayer-body {
+  inset: auto var(--htc-player-right) var(--htc-player-bottom) var(--htc-player-left);
+  box-sizing: border-box;
+  /* APlayer sets an inline width from its initial viewport. */
+  width: auto !important;
+  min-height: 68px;
+}
+
+#aplayer.aplayer-fixed.aplayer-narrow .aplayer-body {
+  width: 86px !important;
+}
+
+#aplayer.aplayer-fixed .aplayer-list {
+  margin-bottom: 76px;
+}
+
+#aplayer.aplayer-fixed .aplayer-list-hide,
+#aplayer.aplayer-fixed.aplayer-narrow .aplayer-info {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#aplayer.aplayer-fixed .aplayer-info {
+  border-top: 0;
+}
+
+#aplayer.aplayer-fixed .aplayer-pic {
+  border-radius: var(--htc-player-inner-radius) 0 0 var(--htc-player-inner-radius);
+}
+
+#aplayer.aplayer-fixed .aplayer-title {
+  font-weight: 650;
+}
+
+#aplayer.aplayer-fixed .aplayer-author,
+#aplayer.aplayer-fixed .aplayer-time,
+#aplayer.aplayer-fixed .aplayer-list-author,
+#aplayer.aplayer-fixed .aplayer-list-index,
+#aplayer.aplayer-fixed .aplayer-notice {
+  color: var(--sec-text-color);
+}
+
+#aplayer.aplayer-fixed .aplayer-miniswitcher {
+  border-radius: 0 var(--htc-player-inner-radius) var(--htc-player-inner-radius) 0;
+  background: var(--htc-player-tint);
+}
+
+#aplayer.aplayer-fixed .aplayer-icon {
+  color: var(--text-color);
+}
+
+#aplayer.aplayer-fixed .aplayer-icon path {
+  fill: currentColor;
+}
+
+#aplayer.aplayer-fixed .aplayer-icon:hover {
+  color: var(--htc-accent);
+}
+
+#aplayer.aplayer-fixed .aplayer-icon:focus-visible {
+  outline: 2px solid var(--htc-accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+#aplayer.aplayer-fixed .aplayer-bar,
+#aplayer.aplayer-fixed .aplayer-volume-bar {
+  border-radius: 999px;
+  background: var(--line-color);
+}
+
+#aplayer.aplayer-fixed .aplayer-loaded {
+  background: var(--htc-player-border);
+}
+
+#aplayer.aplayer-fixed .aplayer-list li {
+  border-color: var(--line-color);
+}
+
+#aplayer.aplayer-fixed .aplayer-list li:hover,
+#aplayer.aplayer-fixed .aplayer-list li.aplayer-list-light {
+  background: var(--htc-player-tint);
+}
+
+#aplayer.aplayer-fixed .aplayer-notice {
+  background: var(--board-bg-color);
 }
 
 [data-user-color-scheme="dark"] .index-card,
